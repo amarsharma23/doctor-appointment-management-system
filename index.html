@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CarePulse Hospital — Doctor Appointment &amp; Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Emergency Info Ribbon -->
+  <div class="top-ribbon">
+    <div class="wrap top-ribbon-inner">
+      <div class="ribbon-item">
+        <span class="ribbon-pill">24/7 EMERGENCY</span>
+        <span>Helpline: +91 1800-102-4090 • Ambulance Dispatch Active</span>
+      </div>
+      <div class="ribbon-item">
+        <span>OPD Hours: Mon–Sat, 09:00 AM – 04:00 PM • Pharmacy Open 24 Hours</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Global Header -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand" onclick="goHome()" role="button" tabindex="0" aria-label="Go to homepage">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">CarePulse Hospital</div>
+          <div class="brand-sub">Doctor Appointment Management System</div>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a class="nav-link active" data-nav="home" onclick="scrollToSection('heroSection')">Home</a>
+        <a class="nav-link" data-nav="services24" onclick="scrollToSection('services24Section')">24/7 Services</a>
+        <a class="nav-link" data-nav="doctors" onclick="scrollToSection('doctorsSection')">Doctors</a>
+        <a class="nav-link" data-nav="medicines" onclick="scrollToSection('medicinesSection')">Medicines</a>
+        <a class="nav-link" data-nav="maintenance" onclick="scrollToSection('maintenanceSection')">Hospital Status</a>
+        <a class="nav-link" data-nav="support" onclick="scrollToSection('supportSection')">24/7 Support</a>
+        <a class="nav-link" data-nav="portal" onclick="scrollToSection('authSection')">Layer 2 Portal</a>
+      </nav>
+
+      <div class="header-actions">
+        <span id="layerIndicator" class="layer-indicator"><span class="layer-dot"></span>Layer 1 • Website</span>
+        <button id="btnTheme" class="btn theme-toggle" type="button" onclick="toggleTheme()"
+          aria-label="Toggle color theme" title="Switch light / dark theme">
+          <span id="themeIcon" aria-hidden="true"></span>
+          <span id="themeLabel">Dark</span>
+        </button>
+        <span id="whoami" class="chip">Guest</span>
+        <button id="btnGoDashboard" class="btn accent sm hidden" type="button"
+          onclick="openDashboardLayer()">Dashboard</button>
+        <button id="btnGoWebsite" class="btn sm hidden" type="button" onclick="openWebsiteLayer()">Website</button>
+        <button id="btnLogout" class="btn sm hidden" type="button" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         LAYER 1: PUBLIC HOSPITAL WEBSITE
+         =================================================================== -->
+    <div id="publicLayer">
+      <!-- Hero Section -->
+      <section id="heroSection" class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <div class="hero-eyebrow">Live Hospital Portal • 2-Layer Architecture</div>
+            <h1 class="hero-title">Trusted Care, <span>Smarter Scheduling</span> &amp; Live Hospital Ops</h1>
+            <p class="hero-desc">
+              A complete hospital website combining a public patient-facing portal (Layer 1) with role-based
+              Admin, Doctor, and Patient management dashboards (Layer 2) — covering appointments, pharmacy
+              medicines, and live hospital maintenance.
+            </p>
+            <div class="hero-actions">
+              <button class="btn accent lg" type="button" onclick="handleQuickBook()">Book Appointment</button>
+              <button class="btn lg" type="button" onclick="scrollToSection('doctorsSection')">Find a Doctor</button>
+              <button class="btn green lg" type="button" onclick="scrollToSection('authSection')">Open Portal
+                Login</button>
+            </div>
+            <div class="hero-highlights">
+              <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+                Verified Specialists
+              </span>
+              <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                Instant Slot Booking
+              </span>
+              <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                24/7 Pharmacy &amp; Facility Ops
+              </span>
+            </div>
+          </div>
+
+          <aside class="hero-panel" aria-label="Live hospital snapshot">
+            <div class="hero-panel-head">
+              <div>
+                <div class="title">Live Hospital Snapshot</div>
+                <div class="muted small">Synced in real time with Layer 2 dashboards</div>
+              </div>
+              <span class="status-pill status-operational">Live</span>
+            </div>
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <div id="pubStatDoctors" class="hero-stat-num">0</div>
+                <div class="hero-stat-label">Specialist Doctors</div>
+              </div>
+              <div class="hero-stat">
+                <div id="pubStatMedicines" class="hero-stat-num">0</div>
+                <div class="hero-stat-label">Medicines in Catalog</div>
+              </div>
+              <div class="hero-stat">
+                <div id="pubStatOps" class="hero-stat-num">0</div>
+                <div class="hero-stat-label">Operational Units</div>
+              </div>
+              <div class="hero-stat">
+                <div id="pubStatAppts" class="hero-stat-num">0</div>
+                <div class="hero-stat-label">Total Appointments</div>
+              </div>
+            </div>
+            <div class="hero-mini-list">
+              <div class="hero-mini-item">
+                <span><strong>Layer 1:</strong> Public Website &amp; Info</span>
+                <span class="status-pill status-booked">Active</span>
+              </div>
+              <div class="hero-mini-item">
+                <span><strong>Layer 2:</strong> Admin / Doctor / Patient</span>
+                <span class="status-pill status-operational">Ready</span>
+              </div>
+              <div class="hero-mini-item">
+                <span><strong>Maintenance Alerts:</strong> <span id="pubStatMaintAlerts">0</span> active</span>
+                <a class="nav-link" style="padding:2px 8px;font-size:12px"
+                  onclick="scrollToSection('maintenanceSection')">View →</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 24-Hour Services Section -->
+      <section id="services24Section" class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">Always Open • Day &amp; Night</span>
+              <h2 class="section-title">24-Hour Available Hospital Services</h2>
+              <p class="section-desc">Round-the-clock emergency care, pharmacy, diagnostics, and on-call specialists
+                available 24 hours a day, 7 days a week.</p>
+            </div>
+            <button class="btn accent" type="button" onclick="openQuickSupportModal()">Talk to 24/7 Support</button>
+          </div>
+
+          <div class="grid cards">
+            <article class="card service-card card-hover">
+              <div class="service-head">
+                <div class="feature-icon blue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="M12 8v8M8 12h8" />
+                  </svg>
+                </div>
+                <span class="badge-24">Open 24/7</span>
+              </div>
+              <div class="title">Emergency &amp; Trauma Care</div>
+              <p class="muted">Immediate triage, cardiac response team, and critical stabilization staffed around the
+                clock.</p>
+            </article>
+
+            <article class="card service-card card-hover">
+              <div class="service-head">
+                <div class="feature-icon green">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10.5 20.5 3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7Z" />
+                    <line x1="8.5" y1="8.5" x2="15.5" y2="15.5" />
+                  </svg>
+                </div>
+                <span class="badge-24">Open 24/7</span>
+              </div>
+              <div class="title">24-Hour Pharmacy &amp; Medicines</div>
+              <p class="muted">Continuous medicine counter with live stock sync, emergency refills, and prescription
+                pickup.</p>
+            </article>
+
+            <article class="card service-card card-hover">
+              <div class="service-head">
+                <div class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="1" y="3" width="15" height="13" />
+                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                    <circle cx="5.5" cy="18.5" r="2.5" />
+                    <circle cx="18.5" cy="18.5" r="2.5" />
+                  </svg>
+                </div>
+                <span class="badge-24">Open 24/7</span>
+              </div>
+              <div class="title">Ambulance Dispatch</div>
+              <p class="muted">GPS-ready ICU ambulances with paramedics available day and night on +91 1800-102-4090.
+              </p>
+            </article>
+
+            <article class="card service-card card-hover">
+              <div class="service-head">
+                <div class="feature-icon indigo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                  </svg>
+                </div>
+                <span class="badge-24">Open 24/7</span>
+              </div>
+              <div class="title">ICU &amp; Critical Care</div>
+              <p class="muted">24-hour intensive monitoring, ventilator readiness, and dedicated nursing care for urgent
+                cases.</p>
+            </article>
+
+            <article class="card service-card card-hover">
+              <div class="service-head">
+                <div class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 3h6M10 3v6l-4 7a3 3 0 0 0 2.6 4.5h6.8A3 3 0 0 0 18 16l-4-7V3" />
+                  </svg>
+                </div>
+                <span class="badge-24">Open 24/7</span>
+              </div>
+              <div class="title">Diagnostics &amp; Blood Lab</div>
+              <p class="muted">Emergency blood tests, ECG, X-ray, and rapid pathology reporting with zero downtime.</p>
+            </article>
+
+            <article class="card service-card card-hover">
+              <div class="service-head">
+                <div class="feature-icon green">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.63 2.63a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.85.3 1.73.51 2.63.63A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </div>
+                <span class="badge-24">Open 24/7</span>
+              </div>
+              <div class="title">24/7 Customer Support</div>
+              <p class="muted">Instant help for appointment changes, emergency triage guidance, billing, and medicine
+                orders.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Doctors Showcase Section -->
+      <section id="doctorsSection" class="section section-alt">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">Doctor Section • Best Quality Care</span>
+              <h2 class="section-title">Best Quality Doctors for Your Treatment</h2>
+              <p class="section-desc">Experienced, board-certified specialists committed to accurate diagnosis,
+                compassionate care, and evidence-based treatment.</p>
+            </div>
+            <div class="toolbar">
+              <input id="pubDocSearch" type="search" placeholder="Search doctor, specialty, city..."
+                oninput="renderPublicDoctorCards()" />
+            </div>
+          </div>
+
+          <div class="quality-banner">
+            <div>
+              <span class="role-badge" style="margin-bottom:8px">Quality Guarantee</span>
+              <div class="title" style="font-size:20px">Top-Rated Specialists Under One Roof</div>
+              <p class="muted mt-8">Every doctor on CarePulse is verified for medical credentials, hands-on clinical
+                experience, and consistent patient satisfaction.</p>
+            </div>
+            <div class="quality-grid">
+              <div class="quality-stat"><strong>4.9 / 5</strong><span>Patient Treatment Rating</span></div>
+              <div class="quality-stat"><strong>10+ Yrs</strong><span>Avg. Specialist Experience</span></div>
+              <div class="quality-stat"><strong>100%</strong><span>Verified MD / MS Doctors</span></div>
+              <div class="quality-stat"><strong>24 Hours</strong><span>On-Call Doctor Backup</span></div>
+            </div>
+          </div>
+
+          <div id="pubDoctorsGrid" class="grid cards"></div>
+        </div>
+      </section>
+
+      <!-- Medicine / Pharmacy Section -->
+      <section id="medicinesSection" class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">Medicine Section</span>
+              <h2 class="section-title">Hospital Pharmacy &amp; Medicines</h2>
+              <p class="section-desc">Check live stock availability, category, and pricing managed directly from the
+                Admin dashboard.</p>
+            </div>
+            <div class="toolbar">
+              <input id="pubMedSearch" type="search" placeholder="Search medicine or use..."
+                oninput="renderPublicMedicines()" />
+            </div>
+          </div>
+          <div id="pubMedCategories" class="filter-bar"></div>
+          <div id="pubMedicinesGrid" class="grid cards-4"></div>
+        </div>
+      </section>
+
+      <!-- Hospital Maintenance Section -->
+      <section id="maintenanceSection" class="section section-alt">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">Hospital Maintenance Section</span>
+              <h2 class="section-title">Facility, Ward &amp; Equipment Status</h2>
+              <p class="section-desc">Transparent operational health across critical wards, diagnostic equipment, and
+                hospital infrastructure.</p>
+            </div>
+            <div class="toolbar">
+              <select id="pubMaintFilter" onchange="renderPublicMaintenance()">
+                <option value="All">All Statuses</option>
+                <option value="Operational">Operational</option>
+                <option value="Scheduled">Scheduled</option>
+                <option value="Under Maintenance">Under Maintenance</option>
+                <option value="Resolved">Resolved</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card green">
+              <div class="kpi-label">Operational Units</div>
+              <div id="maintKpiOk" class="kpi-value">0</div>
+              <div class="kpi-note">Ready for patient care</div>
+            </div>
+            <div class="kpi-card amber">
+              <div class="kpi-label">Scheduled Checks</div>
+              <div id="maintKpiSched" class="kpi-value">0</div>
+              <div class="kpi-note">Preventive maintenance</div>
+            </div>
+            <div class="kpi-card red">
+              <div class="kpi-label">Under Maintenance</div>
+              <div id="maintKpiDown" class="kpi-value">0</div>
+              <div class="kpi-note">Technician team active</div>
+            </div>
+            <div class="kpi-card teal">
+              <div class="kpi-label">Resolved Tickets</div>
+              <div id="maintKpiResolved" class="kpi-value">0</div>
+              <div class="kpi-note">Completed &amp; verified</div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Facility / Equipment</th>
+                  <th>Department</th>
+                  <th>Category</th>
+                  <th>Priority</th>
+                  <th>Status</th>
+                  <th>Assigned Team</th>
+                  <th>Updated</th>
+                </tr>
+              </thead>
+              <tbody id="pubMaintenanceTbody"></tbody>
+            </table>
+          </div>
+
+          <div class="callout-banner">
+            <div>
+              <div class="title">Emergency &amp; Facility Support Desk</div>
+              <div class="muted mt-8">Need urgent bed availability or want to report a hospital facility issue? Doctors
+                and Admins can submit live tickets from Layer 2.</div>
+            </div>
+            <div class="row">
+              <span class="chip accent">Helpline: +91 1800-102-4090</span>
+              <button class="btn accent" type="button" onclick="scrollToSection('authSection')">Report / Manage in
+                Portal</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Patient Care Section -->
+      <section id="patientsSection" class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">Patient Section</span>
+              <h2 class="section-title">Designed for Simple Patient Care</h2>
+              <p class="section-desc">Everything a patient needs from finding a specialist to tracking prescriptions and
+                requesting medicines.</p>
+            </div>
+            <button class="btn green" type="button" onclick="scrollToSection('authSection')">Register as
+              Patient</button>
+          </div>
+
+          <div class="grid cards-4">
+            <div class="card feature-card card-hover">
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4" />
+                </svg>
+              </div>
+              <div class="title">Online Slot Booking</div>
+              <p class="muted">Pick any available doctor, date, and 30-minute consultation slot with automatic
+                double-booking prevention.</p>
+            </div>
+            <div class="card feature-card card-hover">
+              <div class="feature-icon blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
+              </div>
+              <div class="title">Digital Treatments</div>
+              <p class="muted">Access diagnoses, consultation notes, and prescribed medicines recorded directly by your
+                doctor.</p>
+            </div>
+            <div class="card feature-card card-hover">
+              <div class="feature-icon green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10.5 20.5 3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7Z" />
+                  <line x1="8.5" y1="8.5" x2="15.5" y2="15.5" />
+                </svg>
+              </div>
+              <div class="title">Pharmacy Requests</div>
+              <p class="muted">Browse real-time medicine stock and submit refill or prescription medicine requests from
+                your portal.</p>
+            </div>
+            <div class="card feature-card card-hover">
+              <div class="feature-icon indigo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+              </div>
+              <div class="title">Feedback &amp; Support</div>
+              <p class="muted">Share your visit experience directly with hospital administration to keep care quality
+                high.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 24/7 Customer Support Section -->
+      <section id="supportSection" class="section section-alt">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">24/7 Customer Support</span>
+              <h2 class="section-title">We Are Here to Help — Anytime, Day or Night</h2>
+              <p class="section-desc">Reach our round-the-clock care desk immediately or submit a support ticket synced
+                straight to Layer 2 Admin Support.</p>
+            </div>
+            <span class="badge-24">Live Support Desk</span>
+          </div>
+
+          <div class="support-grid">
+            <div class="support-channels">
+              <div class="support-channel">
+                <div class="feature-icon green">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.63 2.63a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.85.3 1.73.51 2.63.63A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="support-channel-title">24/7 Helpline &amp; Emergency</div>
+                  <div class="support-channel-value">+91 1800-102-4090</div>
+                  <div class="muted small">Toll-free • Average answer time under 30 seconds</div>
+                </div>
+              </div>
+
+              <div class="support-channel">
+                <div class="feature-icon blue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="support-channel-title">Patient Care &amp; WhatsApp Desk</div>
+                  <div class="support-channel-value">+91 98290-24007</div>
+                  <div class="muted small">Booking changes, lab reports &amp; medicine refill help</div>
+                </div>
+              </div>
+
+              <div class="support-channel">
+                <div class="feature-icon indigo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="support-channel-title">Email Support Desk</div>
+                  <div class="support-channel-value">support@carepulsehospital.in</div>
+                  <div class="muted small">24-hour response guarantee for billing &amp; medical records</div>
+                </div>
+              </div>
+
+              <div class="support-channel">
+                <div class="feature-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="support-channel-title">Service Availability</div>
+                  <div class="support-channel-value">Open 24 Hours • 365 Days</div>
+                  <div class="muted small">Emergency, ICU, Pharmacy, Ambulance &amp; Support always live</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="title">Request 24/7 Support / Callback</div>
+              <p class="muted mt-8">Submit your concern below. Our Layer 2 Admin Support team receives your ticket
+                immediately.</p>
+              <div class="grid mt-12" style="grid-template-columns:1fr 1fr; gap:12px">
+                <div class="field"><label for="pubSupName">Your Name</label><input id="pubSupName"
+                    placeholder="Full name" /></div>
+                <div class="field"><label for="pubSupPhone">Phone / Email</label><input id="pubSupPhone"
+                    placeholder="+91 98xxxxxx" /></div>
+                <div class="field"><label for="pubSupTopic">Topic</label>
+                  <select id="pubSupTopic">
+                    <option>Appointment Help</option>
+                    <option>24/7 Emergency Info</option>
+                    <option>Medicine / Pharmacy</option>
+                    <option>Doctor Consultation</option>
+                    <option>Hospital Facility</option>
+                    <option>Billing / Other</option>
+                  </select>
+                </div>
+                <div class="field"><label for="pubSupUrgency">Urgency</label>
+                  <select id="pubSupUrgency">
+                    <option>Normal</option>
+                    <option selected>High</option>
+                    <option>Critical</option>
+                  </select>
+                </div>
+                <div class="field" style="grid-column: 1 / -1">
+                  <label for="pubSupMsg">How can we help you right now?</label>
+                  <textarea id="pubSupMsg"
+                    placeholder="Describe your question, booking issue, or urgent support need..."></textarea>
+                </div>
+              </div>
+              <div class="row mt-12">
+                <button class="btn accent lg" type="button" onclick="submitPublicSupport()">Send 24/7 Support
+                  Request</button>
+                <span class="muted small">Instant ticket logged to Admin Panel</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Portal Login Section (Gateway to Layer 2) -->
+      <section id="authSection" class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">Layer 2 • Management System</span>
+              <h2 class="section-title">Role Portal Login &amp; Registration</h2>
+              <p class="section-desc">Sign in to enter the Layer 2 management dashboard tailored to your role — manage
+                doctors, medicines, maintenance, and 24/7 support tickets.</p>
+            </div>
+            <span class="chip accent">Demo Doctor: drasharma / pass123</span>
+          </div>
+
+          <div class="grid cards-auth">
+            <div class="card auth-card role-admin card-hover">
+              <span class="role-badge">Administrator</span>
+              <div class="title">Admin Login</div>
+              <div class="muted">Default: admin / admin123</div>
+              <div class="grid mt-12" style="grid-template-columns:1fr; gap:12px">
+                <div class="field"><label for="adminUser">Username</label><input id="adminUser" value="admin" /></div>
+                <div class="field"><label for="adminPass">Password</label><input id="adminPass" type="password"
+                    value="admin123" /></div>
+                <button class="btn accent" type="button" onclick="login('admin')">Enter Admin Dashboard</button>
+              </div>
+            </div>
+
+            <div class="card auth-card role-doctor card-hover">
+              <span class="role-badge">Practitioner</span>
+              <div class="title">Doctor Login</div>
+              <div class="muted">Manage appointments, prescriptions &amp; facility alerts</div>
+              <div class="grid mt-12" style="grid-template-columns:1fr; gap:12px">
+                <div class="field"><label for="doctorUser">Username</label><input id="doctorUser"
+                    placeholder="e.g. drasharma" value="drasharma" /></div>
+                <div class="field"><label for="doctorPass">Password</label><input id="doctorPass" type="password"
+                    placeholder="password" value="pass123" /></div>
+                <button class="btn accent" type="button" onclick="login('doctor')">Enter Doctor Dashboard</button>
+              </div>
+            </div>
+
+            <div class="card auth-card role-patient card-hover">
+              <span class="role-badge">Patient Portal</span>
+              <div class="title">Patient Register / Login</div>
+              <div class="muted">Book appointments, view treatments &amp; request medicines</div>
+              <div class="grid mt-12" style="grid-template-columns:1fr; gap:10px">
+                <div class="field"><label for="patName">Full Name (for Register)</label><input id="patName"
+                    placeholder="Your full name" /></div>
+                <div class="grid" style="grid-template-columns:1fr 1fr; gap:10px">
+                  <div class="field"><label for="patAge">Age</label><input id="patAge" type="number" min="0" max="120"
+                      placeholder="28" /></div>
+                  <div class="field"><label for="patGender">Gender</label>
+                    <select id="patGender">
+                      <option>Male</option>
+                      <option>Female</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field"><label for="patUser">Username</label><input id="patUser" placeholder="username" />
+                </div>
+                <div class="field"><label for="patPass">Password</label><input id="patPass" type="password"
+                    placeholder="password" /></div>
+                <div class="row">
+                  <button class="btn green grow" type="button" onclick="patientRegister()">Register</button>
+                  <button class="btn accent grow" type="button" onclick="login('patient')">Login</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         LAYER 2: ROLE-BASED MANAGEMENT DASHBOARDS
+         =================================================================== -->
+    <div id="dashboardLayer" class="dashboard-main hidden">
+      <div class="layer-bar">
+        <div class="row">
+          <button class="btn sm" type="button" onclick="openWebsiteLayer()">← Back to Website</button>
+          <span class="layer-indicator layer-2"><span class="layer-dot"></span>Layer 2 • Management Portal</span>
+          <span id="dashboardSubtitle" class="muted">Active Role Workspace</span>
+        </div>
+        <div class="row">
+          <span id="dashDateLabel" class="chip"></span>
+        </div>
+      </div>
+
+      <!-- ADMIN DASHBOARD -->
+      <section id="adminPanel" class="hidden">
+        <div class="row-between mb-16">
+          <div>
+            <div class="panel-title">Admin Control Center</div>
+            <div class="muted">Manage doctors, pharmacy medicines, hospital maintenance, patients, appointments &amp;
+              feedback</div>
+          </div>
+        </div>
+
+        <div id="adminKpis" class="kpi-grid"></div>
+
+        <div class="tabs mb-16">
+          <button class="btn" data-tab="tabDoctors" onclick="showAdminTab('tabDoctors')">Doctors</button>
+          <button class="btn" data-tab="tabMedicines" onclick="showAdminTab('tabMedicines')">Medicines</button>
+          <button class="btn" data-tab="tabMaintenance" onclick="showAdminTab('tabMaintenance')">Hospital
+            Maintenance</button>
+          <button class="btn" data-tab="tabSupport" onclick="showAdminTab('tabSupport')">24/7 Support</button>
+          <button class="btn" data-tab="tabPatients" onclick="showAdminTab('tabPatients')">Patients</button>
+          <button class="btn" data-tab="tabAppts" onclick="showAdminTab('tabAppts')">Appointments</button>
+          <button class="btn" data-tab="tabMedReqs" onclick="showAdminTab('tabMedReqs')">Medicine Requests</button>
+          <button class="btn" data-tab="tabFeedback" onclick="showAdminTab('tabFeedback')">Feedback</button>
+        </div>
+
+        <!-- Admin: Doctors Tab -->
+        <div id="tabDoctors" class="card">
+          <div class="row-between mb-12">
+            <div class="title">Doctors Directory</div>
+            <div class="toolbar">
+              <input id="docSearch" placeholder="Search name / specialty / locality" oninput="renderDoctors()" />
+              <button class="btn green" type="button" onclick="openDoctorForm()">+ Add Doctor</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Specialty</th>
+                  <th>Exp</th>
+                  <th>Rating</th>
+                  <th>Locality</th>
+                  <th>Fee</th>
+                  <th>Hours</th>
+                  <th>Username</th>
+                  <th class="right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="doctorsTbody"></tbody>
+            </table>
+          </div>
+          <div id="doctorForm" class="subform hidden">
+            <div class="title mb-12" id="doctorFormTitle">Add / Edit Doctor</div>
+            <div class="grid form-grid">
+              <div class="field"><label for="fDocName">Name</label><input id="fDocName" placeholder="Dr. Full Name" />
+              </div>
+              <div class="field"><label for="fDocSpec">Specialty</label><input id="fDocSpec" placeholder="Cardiology" />
+              </div>
+              <div class="field"><label for="fDocExp">Experience (yrs)</label><input id="fDocExp" type="number" min="0"
+                  placeholder="10" /></div>
+              <div class="field"><label for="fDocRating">Rating (1-5)</label><input id="fDocRating" type="number"
+                  min="1" max="5" step="0.1" placeholder="4.9" /></div>
+              <div class="field"><label for="fDocLoc">Locality</label><input id="fDocLoc" placeholder="Jaipur" /></div>
+              <div class="field"><label for="fDocFee">Consultation Fee (₹)</label><input id="fDocFee" type="number"
+                  min="0" placeholder="500" /></div>
+              <div class="field"><label for="fDocHours">OPD Hours</label><input id="fDocHours"
+                  placeholder="09:00 - 16:00" /></div>
+              <div class="field"><label for="fDocUser">Username</label><input id="fDocUser" placeholder="drname" />
+              </div>
+              <div class="field"><label for="fDocPass">Password</label><input id="fDocPass" type="password"
+                  placeholder="leave blank to keep" /></div>
+            </div>
+            <div class="row mt-12">
+              <button class="btn green" type="button" onclick="saveDoctor()">Save Doctor</button>
+              <button class="btn" type="button" onclick="cancelDoctorForm()">Cancel</button>
+            </div>
+            <input type="hidden" id="fDocId" />
+          </div>
+        </div>
+
+        <!-- Admin: Medicines Tab -->
+        <div id="tabMedicines" class="card hidden">
+          <div class="row-between mb-12">
+            <div class="title">Medicine Inventory &amp; Pharmacy</div>
+            <div class="toolbar">
+              <input id="admMedSearch" placeholder="Search medicine / category" oninput="renderMedicinesAdmin()" />
+              <select id="admMedCat" onchange="renderMedicinesAdmin()">
+                <option value="All">All Categories</option>
+                <option>Antibiotic</option>
+                <option>Pain Relief</option>
+                <option>Cardiac</option>
+                <option>Diabetes</option>
+                <option>Vitamins</option>
+                <option>Dermatology</option>
+                <option>Respiratory</option>
+              </select>
+              <button class="btn green" type="button" onclick="openMedicineForm()">+ Add Medicine</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Medicine</th>
+                  <th>Category</th>
+                  <th>Form</th>
+                  <th>Price (₹)</th>
+                  <th>Stock</th>
+                  <th>Status</th>
+                  <th>Rx</th>
+                  <th>Expiry</th>
+                  <th class="right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="medicinesAdminTbody"></tbody>
+            </table>
+          </div>
+          <div id="medicineForm" class="subform hidden">
+            <div class="title mb-12" id="medicineFormTitle">Add / Edit Medicine</div>
+            <div class="grid form-grid">
+              <div class="field"><label for="fMedName">Medicine Name</label><input id="fMedName"
+                  placeholder="e.g. Paracetamol 500mg" /></div>
+              <div class="field"><label for="fMedCat">Category</label>
+                <select id="fMedCat">
+                  <option>Antibiotic</option>
+                  <option>Pain Relief</option>
+                  <option>Cardiac</option>
+                  <option>Diabetes</option>
+                  <option>Vitamins</option>
+                  <option>Dermatology</option>
+                  <option>Respiratory</option>
+                </select>
+              </div>
+              <div class="field"><label for="fMedForm">Dosage Form</label><input id="fMedForm"
+                  placeholder="Tablet / Syrup / Inhaler" /></div>
+              <div class="field"><label for="fMedPrice">Price (₹)</label><input id="fMedPrice" type="number" min="0"
+                  step="1" placeholder="120" /></div>
+              <div class="field"><label for="fMedStock">Stock Qty</label><input id="fMedStock" type="number" min="0"
+                  placeholder="50" /></div>
+              <div class="field"><label for="fMedExp">Expiry (YYYY-MM)</label><input id="fMedExp" type="month" /></div>
+              <div class="field"><label for="fMedRx">Prescription Required</label>
+                <select id="fMedRx">
+                  <option value="No">No (OTC)</option>
+                  <option value="Yes">Yes (Rx)</option>
+                </select>
+              </div>
+              <div class="field" style="grid-column: 1 / -1"><label for="fMedDesc">Usage / Notes</label><input
+                  id="fMedDesc" placeholder="Short description of usage" /></div>
+            </div>
+            <div class="row mt-12">
+              <button class="btn green" type="button" onclick="saveMedicine()">Save Medicine</button>
+              <button class="btn" type="button" onclick="cancelMedicineForm()">Cancel</button>
+            </div>
+            <input type="hidden" id="fMedId" />
+          </div>
+        </div>
+
+        <!-- Admin: Hospital Maintenance Tab -->
+        <div id="tabMaintenance" class="card hidden">
+          <div class="row-between mb-12">
+            <div class="title">Hospital Maintenance &amp; Facility Log</div>
+            <div class="toolbar">
+              <select id="admMaintStatus" onchange="renderMaintenanceAdmin()">
+                <option value="All">All Statuses</option>
+                <option>Operational</option>
+                <option>Scheduled</option>
+                <option>Under Maintenance</option>
+                <option>Resolved</option>
+              </select>
+              <button class="btn green" type="button" onclick="openMaintenanceForm()">+ Add Record</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Unit / Equipment</th>
+                  <th>Department</th>
+                  <th>Category</th>
+                  <th>Priority</th>
+                  <th>Status</th>
+                  <th>Assigned Team</th>
+                  <th>Updated</th>
+                  <th class="right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="maintenanceAdminTbody"></tbody>
+            </table>
+          </div>
+          <div id="maintenanceForm" class="subform hidden">
+            <div class="title mb-12" id="maintFormTitle">Add / Edit Maintenance Record</div>
+            <div class="grid form-grid">
+              <div class="field"><label for="fMaintUnit">Unit / Equipment</label><input id="fMaintUnit"
+                  placeholder="e.g. MRI Scanner Room 2" /></div>
+              <div class="field"><label for="fMaintDept">Department</label><input id="fMaintDept"
+                  placeholder="Radiology" /></div>
+              <div class="field"><label for="fMaintCat">Category</label>
+                <select id="fMaintCat">
+                  <option>Equipment</option>
+                  <option>Ward / Bed</option>
+                  <option>HVAC / Power</option>
+                  <option>Sanitation</option>
+                  <option>IT / Systems</option>
+                  <option>Emergency</option>
+                </select>
+              </div>
+              <div class="field"><label for="fMaintPrio">Priority</label>
+                <select id="fMaintPrio">
+                  <option>Low</option>
+                  <option>Medium</option>
+                  <option>High</option>
+                  <option>Critical</option>
+                </select>
+              </div>
+              <div class="field"><label for="fMaintStatus">Status</label>
+                <select id="fMaintStatus">
+                  <option>Operational</option>
+                  <option>Scheduled</option>
+                  <option>Under Maintenance</option>
+                  <option>Resolved</option>
+                </select>
+              </div>
+              <div class="field"><label for="fMaintTeam">Assigned Team</label><input id="fMaintTeam"
+                  placeholder="Biomed Team A" /></div>
+              <div class="field" style="grid-column: 1 / -1"><label for="fMaintNotes">Notes / Details</label><input
+                  id="fMaintNotes" placeholder="Inspection notes or fault summary" /></div>
+            </div>
+            <div class="row mt-12">
+              <button class="btn green" type="button" onclick="saveMaintenance()">Save Record</button>
+              <button class="btn" type="button" onclick="cancelMaintenanceForm()">Cancel</button>
+            </div>
+            <input type="hidden" id="fMaintId" />
+          </div>
+        </div>
+
+        <!-- Admin: Patients Tab -->
+        <div id="tabPatients" class="card hidden">
+          <div class="row-between mb-12">
+            <div class="title">Registered Patients</div>
+            <div class="toolbar">
+              <input id="patSearchAdmin" placeholder="Search by name / patient ID" oninput="renderPatientsAdmin()" />
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Age</th>
+                  <th>Gender</th>
+                  <th>Username</th>
+                  <th>Treatments</th>
+                  <th>Med Requests</th>
+                </tr>
+              </thead>
+              <tbody id="patientsAdminTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Admin: Appointments Tab -->
+        <div id="tabAppts" class="card hidden">
+          <div class="row-between mb-12">
+            <div class="title">All Appointments</div>
+            <div class="toolbar">
+              <label>From <input type="date" id="admFrom" onchange="renderApptsAdmin()" /></label>
+              <label>To <input type="date" id="admTo" onchange="renderApptsAdmin()" /></label>
+              <select id="admApptStatus" onchange="renderApptsAdmin()">
+                <option value="All">All</option>
+                <option value="Booked">Booked</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Date</th>
+                  <th>Slot</th>
+                  <th>Status</th>
+                  <th>Doctor</th>
+                  <th>Patient</th>
+                  <th class="right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="apptsAdminTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Admin: Medicine Requests Tab -->
+        <div id="tabMedReqs" class="card hidden">
+          <div class="row-between mb-12">
+            <div class="title">Patient Medicine Requests</div>
+            <span class="chip">Approving deducts stock automatically</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Date</th>
+                  <th>Patient</th>
+                  <th>Medicine</th>
+                  <th>Qty</th>
+                  <th>Notes</th>
+                  <th>Status</th>
+                  <th class="right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="medReqsAdminTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Admin: 24/7 Support Tickets Tab -->
+        <div id="tabSupport" class="card hidden">
+          <div class="row-between mb-12">
+            <div>
+              <div class="title">24/7 Customer Support Tickets</div>
+              <div class="muted small">Live requests submitted from the public website, quick-support button, and
+                patient portal</div>
+            </div>
+            <div class="toolbar">
+              <select id="admSupStatus" onchange="renderSupportAdmin()">
+                <option value="All">All Statuses</option>
+                <option>Open</option>
+                <option>In Progress</option>
+                <option>Resolved</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Date</th>
+                  <th>Requester</th>
+                  <th>Contact</th>
+                  <th>Topic</th>
+                  <th>Urgency</th>
+                  <th>Message</th>
+                  <th>Status</th>
+                  <th class="right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="supportAdminTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Admin: Feedback Tab -->
+        <div id="tabFeedback" class="card hidden">
+          <div class="row-between mb-12">
+            <div class="title">Patient Feedback</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Date</th>
+                  <th>Patient</th>
+                  <th>Message</th>
+                  <th class="right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="feedbackTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- DOCTOR DASHBOARD -->
+      <section id="doctorPanel" class="hidden">
+        <div class="row-between mb-16">
+          <div>
+            <div class="panel-title">Doctor Workspace</div>
+            <div class="muted">Manage consultations, prescribe medicines, inspect patients &amp; report facility
+              maintenance</div>
+          </div>
+        </div>
+
+        <div id="doctorKpis" class="kpi-grid"></div>
+
+        <div class="tabs mb-16">
+          <button class="btn" data-tab="dAppts" onclick="showDoctorTab('dAppts')">Appointments</button>
+          <button class="btn" data-tab="dPatients" onclick="showDoctorTab('dPatients')">Patients</button>
+          <button class="btn" data-tab="dMedicines" onclick="showDoctorTab('dMedicines')">Medicines</button>
+          <button class="btn" data-tab="dMaintenance" onclick="showDoctorTab('dMaintenance')">Hospital
+            Maintenance</button>
+          <button class="btn" data-tab="dProfile" onclick="showDoctorTab('dProfile')">Profile</button>
+        </div>
+
+        <!-- Doctor: Appointments -->
+        <div id="dAppts" class="card">
+          <div class="row-between mb-12">
+            <div class="title">My Appointments</div>
+            <div class="toolbar">
+              <label>From <input type="date" id="dFrom" onchange="renderDoctorAppts()" /></label>
+              <label>To <input type="date" id="dTo" onchange="renderDoctorAppts()" /></label>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Date</th>
+                  <th>Slot</th>
+                  <th>Status</th>
+                  <th>Patient</th>
+                  <th class="right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="dApptsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Doctor: Patients -->
+        <div id="dPatients" class="card hidden">
+          <div class="row-between mb-12">
+            <div class="title">Patients</div>
+            <div class="toolbar">
+              <input id="dPatSearch" placeholder="Search by name / ID" oninput="renderDoctorPatients()" />
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Age</th>
+                  <th>Gender</th>
+                  <th>Past Treatments</th>
+                  <th class="right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="dPatientsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Doctor: Medicines Reference -->
+        <div id="dMedicines" class="card hidden">
+          <div class="row-between mb-12">
+            <div class="title">Pharmacy Medicine Availability</div>
+            <input id="dMedSearch" placeholder="Search medicine..." oninput="renderDoctorMedicines()" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Medicine</th>
+                  <th>Category</th>
+                  <th>Form</th>
+                  <th>Stock</th>
+                  <th>Status</th>
+                  <th>Rx</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody id="dMedicinesTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Doctor: Maintenance Report & Status -->
+        <div id="dMaintenance" class="card hidden">
+          <div class="title mb-12">Report Facility / Equipment Issue</div>
+          <div class="grid form-grid mb-16">
+            <div class="field"><label for="dMaintUnit">Unit / Room / Equipment</label><input id="dMaintUnit"
+                placeholder="e.g. OPD Room 3 AC" /></div>
+            <div class="field"><label for="dMaintDept">Department</label><input id="dMaintDept"
+                placeholder="e.g. Dermatology" /></div>
+            <div class="field"><label for="dMaintCat">Category</label>
+              <select id="dMaintCat">
+                <option>Equipment</option>
+                <option>Ward / Bed</option>
+                <option>HVAC / Power</option>
+                <option>Sanitation</option>
+                <option>IT / Systems</option>
+              </select>
+            </div>
+            <div class="field"><label for="dMaintPrio">Priority</label>
+              <select id="dMaintPrio">
+                <option>Low</option>
+                <option selected>Medium</option>
+                <option>High</option>
+                <option>Critical</option>
+              </select>
+            </div>
+            <div class="field" style="grid-column: 1 / -1"><label for="dMaintNotes">Issue Description</label><input
+                id="dMaintNotes" placeholder="Describe the issue briefly..." /></div>
+          </div>
+          <button class="btn accent mb-16" type="button" onclick="doctorReportMaintenance()">Submit Maintenance
+            Report</button>
+
+          <div class="title mb-12">Current Hospital Facility Status</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Unit</th>
+                  <th>Department</th>
+                  <th>Category</th>
+                  <th>Priority</th>
+                  <th>Status</th>
+                  <th>Updated</th>
+                </tr>
+              </thead>
+              <tbody id="dMaintenanceTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Doctor: Profile -->
+        <div id="dProfile" class="card hidden">
+          <div class="title mb-12">Doctor Profile</div>
+          <div class="grid form-grid">
+            <div class="field"><label for="dName">Name</label><input id="dName" /></div>
+            <div class="field"><label for="dSpec">Specialty</label><input id="dSpec" /></div>
+            <div class="field"><label for="dExp">Experience (yrs)</label><input id="dExp" type="number" min="0" /></div>
+            <div class="field"><label for="dRating">Rating (1-5)</label><input id="dRating" type="number" min="1"
+                max="5" step="0.1" /></div>
+            <div class="field"><label for="dLoc">Locality</label><input id="dLoc" /></div>
+            <div class="field"><label for="dFee">Fee (₹)</label><input id="dFee" type="number" min="0" /></div>
+            <div class="field"><label for="dHours">OPD Hours</label><input id="dHours" /></div>
+            <div class="field"><label for="dUser">Username</label><input id="dUser" disabled /></div>
+            <div class="field"><label for="dPass">New Password</label><input id="dPass" type="password"
+                placeholder="(leave blank to keep)" /></div>
+          </div>
+          <div class="mt-16"><button class="btn green" type="button" onclick="saveDoctorProfile()">Save Profile</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PATIENT DASHBOARD -->
+      <section id="patientPanel" class="hidden">
+        <div class="row-between mb-16">
+          <div>
+            <div class="panel-title">Patient Care Dashboard</div>
+            <div class="muted">Book consultations, track prescriptions, request medicines &amp; view hospital status
+            </div>
+          </div>
+        </div>
+
+        <div id="patientKpis" class="kpi-grid"></div>
+
+        <div class="tabs mb-16">
+          <button class="btn" data-tab="pNewBooking" onclick="showPatientTab('pNewBooking')">New Booking</button>
+          <button class="btn" data-tab="pBookings" onclick="showPatientTab('pBookings')">Booking History</button>
+          <button class="btn" data-tab="pSearchDoc" onclick="showPatientTab('pSearchDoc')">Search Doctor</button>
+          <button class="btn" data-tab="pMedicines" onclick="showPatientTab('pMedicines')">Medicines</button>
+          <button class="btn" data-tab="pTreatments" onclick="showPatientTab('pTreatments')">Treatments</button>
+          <button class="btn" data-tab="pHospital" onclick="showPatientTab('pHospital')">Hospital Status</button>
+          <button class="btn" data-tab="pSupport" onclick="showPatientTab('pSupport')">24/7 Support</button>
+          <button class="btn" data-tab="pFeedback" onclick="showPatientTab('pFeedback')">Feedback</button>
+          <button class="btn" data-tab="pProfile" onclick="showPatientTab('pProfile')">Profile</button>
+        </div>
+
+        <!-- Patient: New Booking -->
+        <div id="pNewBooking" class="card">
+          <div class="title mb-12">Book an Appointment</div>
+          <div class="grid form-grid">
+            <div class="field"><label for="bkDoctor">Select Doctor</label><select id="bkDoctor"
+                onchange="updateAvailableSlots()"></select></div>
+            <div class="field"><label for="bkDate">Select Date</label><input type="date" id="bkDate"
+                onchange="updateAvailableSlots()" /></div>
+            <div class="field"><label for="bkSlot">Selected Slot</label><select id="bkSlot"></select></div>
+          </div>
+          <div class="mt-12">
+            <label class="small muted">Quick Pick Available Slot</label>
+            <div id="bkSlotButtons" class="slot-grid mt-8"></div>
+          </div>
+          <div class="mt-16"><button class="btn accent lg" type="button" onclick="bookAppointment()">Confirm
+              Appointment</button></div>
+        </div>
+
+        <!-- Patient: Booking History -->
+        <div id="pBookings" class="card hidden">
+          <div class="title mb-12">My Booking History</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Date</th>
+                  <th>Slot</th>
+                  <th>Status</th>
+                  <th>Doctor</th>
+                  <th class="right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="pBookingsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Patient: Search Doctor -->
+        <div id="pSearchDoc" class="card hidden">
+          <div class="row-between mb-12">
+            <div class="title">Find a Doctor</div>
+            <input id="pDocSearch" style="min-width:240px" placeholder="Search name / specialty / locality"
+              oninput="renderPublicDoctors()" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Specialty</th>
+                  <th>Locality</th>
+                  <th>Fee</th>
+                  <th>Hours</th>
+                  <th class="right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="pDoctorsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Patient: Medicines -->
+        <div id="pMedicines" class="card hidden">
+          <div class="row-between mb-12">
+            <div class="title">Pharmacy &amp; Medicine Requests</div>
+            <input id="pMedSearch" placeholder="Search medicine..." oninput="renderPatientMedicines()" />
+          </div>
+          <div class="table-wrap mb-16">
+            <table>
+              <thead>
+                <tr>
+                  <th>Medicine</th>
+                  <th>Category</th>
+                  <th>Form</th>
+                  <th>Price (₹)</th>
+                  <th>Stock</th>
+                  <th>Status</th>
+                  <th class="right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="pMedicinesTbody"></tbody>
+            </table>
+          </div>
+
+          <div class="title mb-12">My Medicine Request History</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Date</th>
+                  <th>Medicine</th>
+                  <th>Qty</th>
+                  <th>Notes</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="pMedReqsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Patient: Treatments -->
+        <div id="pTreatments" class="card hidden">
+          <div class="title mb-12">My Treatments &amp; Prescriptions</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Date</th>
+                  <th>Doctor</th>
+                  <th>Prescribed Medicine</th>
+                  <th>Diagnosis / Notes</th>
+                </tr>
+              </thead>
+              <tbody id="pTreatmentsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Patient: Hospital Status -->
+        <div id="pHospital" class="card hidden">
+          <div class="title mb-12">Hospital Facility &amp; Maintenance Status</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Unit / Facility</th>
+                  <th>Department</th>
+                  <th>Category</th>
+                  <th>Status</th>
+                  <th>Notes</th>
+                  <th>Updated</th>
+                </tr>
+              </thead>
+              <tbody id="pHospitalTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Patient: 24/7 Support -->
+        <div id="pSupport" class="card hidden">
+          <div class="row-between mb-12">
+            <div>
+              <div class="title">24/7 Customer Support</div>
+              <div class="muted small">Emergency Helpline: +91 1800-102-4090 • Always open 24 hours</div>
+            </div>
+            <span class="badge-24">Live 24/7</span>
+          </div>
+          <div class="grid form-grid">
+            <div class="field"><label for="pSupContact">Phone / Email</label><input id="pSupContact"
+                placeholder="+91 98xxxxxx" /></div>
+            <div class="field"><label for="pSupTopic">Topic</label>
+              <select id="pSupTopic">
+                <option>Appointment Help</option>
+                <option>Doctor Consultation</option>
+                <option>Medicine / Pharmacy</option>
+                <option>24/7 Emergency Info</option>
+                <option>Billing / Other</option>
+              </select>
+            </div>
+            <div class="field"><label for="pSupUrgency">Urgency</label>
+              <select id="pSupUrgency">
+                <option>Normal</option>
+                <option selected>High</option>
+                <option>Critical</option>
+              </select>
+            </div>
+            <div class="field" style="grid-column:1/-1"><label for="pSupMsg">Message</label><textarea id="pSupMsg"
+                placeholder="How can our 24/7 team assist you?"></textarea></div>
+          </div>
+          <div class="mt-12"><button class="btn accent" type="button" onclick="submitPatientSupport()">Submit Support
+              Ticket</button></div>
+
+          <div class="title mt-20 mb-12">My Support Tickets</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Date</th>
+                  <th>Topic</th>
+                  <th>Urgency</th>
+                  <th>Message</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="pSupportTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Patient: Feedback -->
+        <div id="pFeedback" class="card hidden">
+          <div class="title mb-12">Send Feedback to Admin</div>
+          <div class="grid" style="grid-template-columns:1fr; gap:10px">
+            <div class="field"><label for="fbMessage">Your Message</label><textarea id="fbMessage"
+                placeholder="Share your experience with our doctors, pharmacy, or facilities..."></textarea></div>
+            <div><button class="btn green" type="button" onclick="submitFeedback()">Submit Feedback</button></div>
+          </div>
+          <div class="title mt-20 mb-12">My Submitted Feedback</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Date</th>
+                  <th>Message</th>
+                </tr>
+              </thead>
+              <tbody id="pFeedbackTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Patient: Profile -->
+        <div id="pProfile" class="card hidden">
+          <div class="title mb-12">Patient Profile</div>
+          <div class="grid form-grid">
+            <div class="field"><label for="pName">Name</label><input id="pName" /></div>
+            <div class="field"><label for="pAge">Age</label><input id="pAge" type="number" min="0" max="120" /></div>
+            <div class="field"><label for="pGender">Gender</label>
+              <select id="pGender">
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field"><label for="pUser">Username</label><input id="pUser" disabled /></div>
+            <div class="field"><label for="pPass">New Password</label><input id="pPass" type="password"
+                placeholder="(leave blank to keep)" /></div>
+          </div>
+          <div class="mt-16"><button class="btn green" type="button" onclick="savePatientProfile()">Save
+              Profile</button></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </div>
+            <div>
+              <div class="brand-title">CarePulse Hospital</div>
+              <div class="brand-sub">Two-Layer Healthcare Platform</div>
+            </div>
+          </div>
+          <p class="muted mt-12" style="max-width:34ch">
+            Unified doctor scheduling, live pharmacy inventory, patient records, and facility maintenance operations
+            running seamlessly in two connected layers.
+          </p>
+        </div>
+        <div>
+          <div class="footer-title">Website (Layer 1)</div>
+          <div class="footer-links">
+            <a href="#heroSection" onclick="scrollToSection('heroSection');return false;">Home Overview</a>
+            <a href="#doctorsSection" onclick="scrollToSection('doctorsSection');return false;">Doctor Section</a>
+            <a href="#medicinesSection" onclick="scrollToSection('medicinesSection');return false;">Medicine Section</a>
+            <a href="#maintenanceSection" onclick="scrollToSection('maintenanceSection');return false;">Hospital
+              Maintenance</a>
+            <a href="#patientsSection" onclick="scrollToSection('patientsSection');return false;">Patient Section</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-title">Portals (Layer 2)</div>
+          <div class="footer-links">
+            <a href="#authSection" onclick="scrollToSection('authSection');return false;">Admin Dashboard</a>
+            <a href="#authSection" onclick="scrollToSection('authSection');return false;">Doctor Workspace</a>
+            <a href="#authSection" onclick="scrollToSection('authSection');return false;">Patient Care Portal</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-title">Contact &amp; Hours</div>
+          <div class="footer-links">
+            <span>Emergency: +91 1800-102-4090</span>
+            <span>OPD: Mon–Sat, 09:00 – 16:00</span>
+            <span>Pharmacy: Open 24 / 7</span>
+            <span>Jaipur Medical District</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>CarePulse Hospital • Doctor Appointment Management System</span>
+        <span>Demo Data Stored Locally in Browser (localStorage)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Reusable Modal -->
+  <div id="appModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle"
+    onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <div id="modalTitle" class="title">Dialog</div>
+        <button class="btn sm ghost" type="button" onclick="closeModal()" aria-label="Close dialog">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Floating 24/7 Customer Support Button -->
+  <button class="support-fab" type="button" onclick="openQuickSupportModal()" aria-label="Open 24/7 Customer Support">
+    <span class="support-fab-dot" aria-hidden="true"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <path
+        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.63 2.63a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.85.3 1.73.51 2.63.63A2 2 0 0 1 22 16.92z" />
+    </svg>
+    <span>24/7 Support</span>
+  </button>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
